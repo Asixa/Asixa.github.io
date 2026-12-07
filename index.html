@@ -127,30 +127,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
-
-    .witwin-card {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .witwin-dots {
-      position: absolute;
-      inset: -20%;
-      background-image: radial-gradient(circle at 55% 45%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 32%, transparent 58%);
-      background-blend-mode: screen;
-      pointer-events: none;
-      mix-blend-mode: screen;
-    }
-
-    .witwin-dots-sm {
-      opacity: 0.2;
-      -webkit-mask-image: radial-gradient(circle, #000 0 35%, transparent 36%);
-      -webkit-mask-size: 14px 14px;
-      -webkit-mask-position: 26px 10px;
-      mask-image: radial-gradient(circle, #000 0 35%, transparent 36%);
-      mask-size: 14px 14px;
-      mask-position: 26px 10px;
-    }
   </style>
 
   <!-- Google Analytics 4 -->
@@ -526,77 +502,6 @@
           <!-- <p class="text-slate-700 leading-relaxed font-medium mt-4 text-sm bg-slate-50 border border-slate-200 rounded-lg px-4 py-2">
             My research is supported by an <span class="font-bold">Amazon Research Grant (2026)</span>, for which I was the lead proposal writer.
           </p> -->
-        </div>
-      </div>
-
-      <!-- My Open Source Platform - Full Width -->
-      <div class="mt-12">
-        <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
-          <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
-          My Open Source Research Platform
-        </h2>
-        <div class="relative rounded-2xl overflow-hidden witwin-card" style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);">
-          <span class="witwin-dots witwin-dots-sm" aria-hidden="true"></span>
-          <!-- Rainbow Waves (diagonal from upper-right to lower-left, following 135deg gradient) -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 200" style="opacity: 0.3;">
-            <defs>
-              <linearGradient id="wg1" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(0,255,255,0)"/>
-                <stop offset="25%" stop-color="rgba(0,255,255,0.7)"/>
-                <stop offset="75%" stop-color="rgba(0,255,255,0.7)"/>
-                <stop offset="100%" stop-color="rgba(0,255,255,0)"/>
-              </linearGradient>
-              <linearGradient id="wg2" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                <stop offset="25%" stop-color="rgba(255,255,255,0.6)"/>
-                <stop offset="75%" stop-color="rgba(255,255,255,0.6)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <linearGradient id="wg3" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(255,220,100,0)"/>
-                <stop offset="25%" stop-color="rgba(255,220,100,0.65)"/>
-                <stop offset="75%" stop-color="rgba(255,220,100,0.65)"/>
-                <stop offset="100%" stop-color="rgba(255,220,100,0)"/>
-              </linearGradient>
-              <linearGradient id="wg4" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(255,150,220,0)"/>
-                <stop offset="25%" stop-color="rgba(255,150,220,0.7)"/>
-                <stop offset="75%" stop-color="rgba(255,150,220,0.7)"/>
-                <stop offset="100%" stop-color="rgba(255,150,220,0)"/>
-              </linearGradient>
-              <linearGradient id="wg5" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="rgba(100,200,255,0)"/>
-                <stop offset="25%" stop-color="rgba(100,200,255,0.6)"/>
-                <stop offset="75%" stop-color="rgba(100,200,255,0.6)"/>
-                <stop offset="100%" stop-color="rgba(100,200,255,0)"/>
-              </linearGradient>
-              <filter id="wglow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <!-- Diagonal sine waves from upper-right towards lower-left -->
-            <path d="M450,-20 C420,0 400,40 370,50 S320,40 290,70 S240,100 210,100 S160,80 130,120 S80,160 50,160 S0,140 -30,180" stroke="url(#wg1)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
-            <path d="M470,0 C440,20 420,55 390,60 S340,45 310,80 S260,115 230,110 S180,85 150,130 S100,175 70,170 S20,145 -10,195" stroke="url(#wg2)" stroke-width="2" fill="none" filter="url(#wglow)"/>
-            <path d="M460,-40 C430,-20 410,20 380,30 S330,20 300,55 S250,90 220,85 S170,60 140,105 S90,150 60,145 S10,120 -20,165" stroke="url(#wg3)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
-            <path d="M480,10 C450,30 430,70 400,75 S350,55 320,95 S270,135 240,125 S190,95 160,145 S110,195 80,185 S30,155 0,205" stroke="url(#wg4)" stroke-width="2.8" fill="none" filter="url(#wglow)"/>
-            <path d="M440,-50 C410,-30 390,10 360,20 S310,10 280,45 S230,80 200,75 S150,50 120,95 S70,140 40,135 S-10,110 -40,155" stroke="url(#wg5)" stroke-width="2" fill="none" filter="url(#wglow)"/>
-          </svg>
-          <!-- Content -->
-          <div class="relative z-10 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <a href="https://witwin.ai" target="_blank" class="text-3xl md:text-4xl font-black text-white mb-2 tracking-tight block hover:opacity-80 transition-opacity">
-                WiTwin<span class="text-cyan-400">.AI</span>
-              </a>
-              <p class="text-slate-300 text-sm md:text-base max-w-md">
-                An open-source platform for differentiable electromagnetic simulation and wireless digital twin.
-              </p>
-            </div>
-            <a href="https://witwin.ai" target="_blank" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-full font-semibold transition-all backdrop-blur-sm">
-              <span>Explore</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -1238,7 +1143,73 @@
           </div>
 
           <div class="md:w-1/2 mt-8 md:mt-0">
+            <!-- Research Software: a compact version of the original WiTwin card, kept near the page bottom
+                 (above Mentorship) while the platform is still maturing. -->
             <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Research Software
+            </h2>
+            <div class="relative rounded-xl overflow-hidden" style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 200" style="opacity: 0.3;">
+                <defs>
+                  <linearGradient id="wg1" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(0,255,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(0,255,255,0.7)"/>
+                    <stop offset="75%" stop-color="rgba(0,255,255,0.7)"/>
+                    <stop offset="100%" stop-color="rgba(0,255,255,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,255,255,0.6)"/>
+                    <stop offset="75%" stop-color="rgba(255,255,255,0.6)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg3" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,220,100,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,220,100,0.65)"/>
+                    <stop offset="75%" stop-color="rgba(255,220,100,0.65)"/>
+                    <stop offset="100%" stop-color="rgba(255,220,100,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg4" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,150,220,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,150,220,0.7)"/>
+                    <stop offset="75%" stop-color="rgba(255,150,220,0.7)"/>
+                    <stop offset="100%" stop-color="rgba(255,150,220,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg5" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(100,200,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(100,200,255,0.6)"/>
+                    <stop offset="75%" stop-color="rgba(100,200,255,0.6)"/>
+                    <stop offset="100%" stop-color="rgba(100,200,255,0)"/>
+                  </linearGradient>
+                  <filter id="wglow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Diagonal sine waves from upper-right towards lower-left -->
+                <path d="M450,-20 C420,0 400,40 370,50 S320,40 290,70 S240,100 210,100 S160,80 130,120 S80,160 50,160 S0,140 -30,180" stroke="url(#wg1)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
+                <path d="M470,0 C440,20 420,55 390,60 S340,45 310,80 S260,115 230,110 S180,85 150,130 S100,175 70,170 S20,145 -10,195" stroke="url(#wg2)" stroke-width="2" fill="none" filter="url(#wglow)"/>
+                <path d="M460,-40 C430,-20 410,20 380,30 S330,20 300,55 S250,90 220,85 S170,60 140,105 S90,150 60,145 S10,120 -20,165" stroke="url(#wg3)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
+                <path d="M480,10 C450,30 430,70 400,75 S350,55 320,95 S270,135 240,125 S190,95 160,145 S110,195 80,185 S30,155 0,205" stroke="url(#wg4)" stroke-width="2.8" fill="none" filter="url(#wglow)"/>
+                <path d="M440,-50 C410,-30 390,10 360,20 S310,10 280,45 S230,80 200,75 S150,50 120,95 S70,140 40,135 S-10,110 -40,155" stroke="url(#wg5)" stroke-width="2" fill="none" filter="url(#wglow)"/>
+              </svg>
+              <div class="relative z-10 p-5 flex items-center justify-between gap-4">
+                <div>
+                  <a href="https://witwin.ai" target="_blank" rel="noopener" class="text-2xl font-black text-white tracking-tight hover:opacity-80 transition-opacity">
+                    WiTwin<span class="text-cyan-400">.AI</span>
+                  </a>
+                  <p class="text-slate-300 text-sm mt-1">
+                    My open-source simulation framework for wireless digital twins, built on RFDT (MobiCom 2026).
+                  </p>
+                </div>
+                <a href="https://witwin.ai" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm px-4 py-2 rounded-full font-semibold transition-all">
+                  <span>Explore</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h2 class="text-2xl font-bold mt-10 mb-6 text-slate-900 flex items-center">
               <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
               Mentorship
             </h2>
