@@ -296,7 +296,7 @@ footer { padding-top: 8px; padding-bottom: 48px; font-size: 14px; color: var(--m
   main { padding-top: 24px; }
 
   .pub { grid-template-columns: 1fr; gap: 10px 0; }
-  .pub img { max-width: 260px; object-position: left; }
+  .pub img { max-width: 260px; margin: 0 auto; }
   .tabs .legend { margin-left: 0; width: 100%; }
 }
 
