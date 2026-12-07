@@ -1,0 +1,1392 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description"
+    content="Xingyu Chen — Ph.D. Candidate in Computer Science and Engineering at UC San Diego. Researching computational wireless systems, differentiable rendering, RF digital twins, and mobile &amp; networked systems.">
+  <meta name="author" content="Xingyu Chen">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xingyu Chen | Computational Wireless Systems &amp; Differentiable Rendering">
+  <meta property="og:description"
+    content="Ph.D. Candidate in CSE at UC San Diego (2026–2027 Faculty Job Market). Bridging wireless systems, computer graphics, and differentiable wave physics.">
+  <meta property="og:url" content="https://xingyuchen.me/">
+  <meta property="og:image" content="https://xingyuchen.me/images/A2024_2.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Xingyu Chen | UC San Diego CSE">
+  <meta name="twitter:description"
+    content="Ph.D. Candidate at UC San Diego researching computational wireless systems, differentiable wave rendering, and networked/mobile systems.">
+  <meta name="twitter:image" content="https://xingyuchen.me/images/A2024_2.jpg">
+  <link rel="icon" type="image/png" href="images/UCSD.png">
+  <title>Xingyu Chen | Computational Wireless Systems &amp; Differentiable Rendering</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ag-light': '#f8fafc', // Slate-50
+            'ag-blue': '#1d4ed8', // Blue-700 (Darker Tech Blue)
+            'ag-blue-dark': '#1e3a8a', // Blue-900
+            'ag-text-main': '#0f172a', // Slate-900 (Deep Black)
+            'ag-text-sub': '#334155', // Slate-700 (Dark Grey)
+            'ucsd-navy': '#182B49',
+            'ucsd-gold': '#FFCD00',
+          },
+          fontFamily: {
+            'manrope': ['Manrope', 'sans-serif'],
+          },
+          backdropBlur: {
+            'xs': '2px',
+            'xl': '24px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <style>
+    body {
+      background-color: #e5e7eb;
+      color: #0f172a;
+      /* Deep Black */
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    /* Stronger glass for profile */
+    .glass-panel-strong {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .glass-panel:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Publication card - no glass effect */
+    .publication-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .publication-card:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+
+    /* Featured publications */
+    .publication-card-highlight {
+      background: linear-gradient(120deg, #fff8e1 0%, #ffffff 75%);
+      border-color: #e4c46b;
+      box-shadow: 0 4px 16px rgba(161, 119, 22, 0.10);
+    }
+
+    .publication-card-highlight:hover {
+      background: linear-gradient(120deg, #fff0bd 0%, #ffffff 75%);
+      border-color: #c99b32;
+      box-shadow: 0 6px 22px rgba(161, 119, 22, 0.16);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #e5e7eb;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GFT6W2998P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-GFT6W2998P');
+  </script>
+</head>
+
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Navigation -->
+  <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="flex justify-between h-20">
+        <div class="flex items-center">
+          <a href="#"
+            class="text-slate-900 text-2xl font-extrabold tracking-tight hover:text-ag-blue transition-colors">Xingyu
+            Chen</a>
+        </div>
+        <div class="hidden md:flex items-center">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="#" class="text-ag-blue bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Home</a>
+            <a href="projects.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Projects</a>
+            <a href="publications.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Publications</a>
+          </div>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button type="button" class="text-slate-600 hover:text-ag-blue focus:outline-none" id="mobile-menu-button">
+            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="hidden md:hidden glass-panel border-t-0" id="mobile-menu">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#" class="text-ag-blue block px-3 py-2 rounded-full text-base font-bold bg-blue-50">Home</a>
+        <a href="projects.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Projects</a>
+        <a href="publications.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Publications</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main profile section -->
+  <main class="pt-32 pb-10 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10">
+      <div class="md:flex md:items-center gap-12">
+        <!-- Profile image -->
+        <div class="md:w-1/3 text-center mb-8 md:mb-0">
+          <div class="relative inline-block group">
+            <img id="avator"
+              class="relative rounded-2xl shadow-lg border-2 border-white w-full max-w-[300px] mx-auto transform transition duration-500"
+              src="images/A2024_2.jpg" alt="Xingyu Chen">
+          </div>
+        </div>
+
+        <!-- Profile info -->
+        <div class="md:w-2/3 text-center md:text-left">
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 tracking-tight">Xingyu Chen <span
+              class="text-4xl md:text-5xl text-slate-600 font-normal ml-2">| <b>陈星宇</b></span></h2>
+
+          <!-- Stronger glass effect applied here -->
+          <div class="glass-panel-strong p-6 rounded-2xl mb-6 inline-block w-full">
+            <p class="text-xl text-slate-800 font-semibold mb-4 leading-relaxed">
+              Ph.D. Candidate in <span class="text-ag-blue font-bold">Computer Science and Engineering</span><br>
+              University of California, San Diego
+            </p>
+
+            <p class="text-slate-700 font-medium mb-0 flex items-center justify-center md:justify-start gap-2">
+              <i class="fa fa-envelope text-ag-blue"></i>
+              <a href="mailto:xic063@ucsd.edu"
+                class="text-slate-800 hover:text-ag-blue transition-colors border-b-2 border-transparent hover:border-ag-blue/30">xic063@ucsd.edu</a>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap justify-center md:justify-start items-start gap-x-4 gap-y-4">
+            <a href="files/CV2026_Fall.pdf" class="group flex flex-col items-center">
+              <div
+                class="w-14 h-14 bg-white rounded-xl flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-ag-blue/30 transition-all duration-300">
+                <img class="h-7 w-7 opacity-80 group-hover:opacity-100 transition-opacity" src="images/icons/cv2.png"
+                  alt="CV">
+              </div>
+              <span class="text-xs font-bold text-slate-600 mt-2 group-hover:text-ag-blue transition-colors">CV</span>
+            </a>
+            <a href="https://github.com/asixa" class="group flex flex-col items-center">
+              <div
+                class="w-14 h-14 bg-white rounded-xl flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-ag-blue/30 transition-all duration-300">
+                <img class="h-7 w-7 opacity-80 group-hover:opacity-100 transition-opacity" src="images/icons/github.png"
+                  alt="GitHub">
+              </div>
+              <span
+                class="text-xs font-bold text-slate-600 mt-2 group-hover:text-ag-blue transition-colors">GitHub</span>
+            </a>
+            <a href="https://scholar.google.com/citations?user=S4h-eTMAAAAJ&hl=en"
+              class="group flex flex-col items-center">
+              <div
+                class="w-14 h-14 bg-white rounded-xl flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-ag-blue/30 transition-all duration-300">
+                <img class="h-7 w-7 opacity-80 group-hover:opacity-100 transition-opacity"
+                  src="images/icons/google-scholar.png" alt="Scholar">
+              </div>
+              <span
+                class="text-xs font-bold text-slate-600 mt-2 group-hover:text-ag-blue transition-colors">Scholar</span>
+            </a>
+            <div class="flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-2 rounded-xl shadow-sm max-w-[22rem]">
+              <span class="relative flex h-2.5 w-2.5 flex-shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              <p class="text-red-600 text-sm font-bold leading-snug">
+                I am on the <span class="underline decoration-red-400">2026–2027</span> academic job market,
+                looking for tenure-track faculty positions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- News and Biography section -->
+  <section class="py-12">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="md:flex md:space-x-12">
+        <!-- News section -->
+        <div class="md:w-1/2 mb-12 md:mb-0">
+          <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+            <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+            News
+          </h2>
+
+          <div class="glass-panel p-6 rounded-xl">
+            <div class="space-y-3">
+              <!-- News item -->
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Nov 2026]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>Dirichlet Splatting</b></em> receives the
+                    <a href="https://sa2026.conference-schedule.org/session/?sess=sess157" class="font-bold text-red-600 underline decoration-red-300 underline-offset-2 hover:decoration-red-600">Best Paper Award</a>
+                    at <em>SIGGRAPH Asia 2026</em>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[July 2026]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>Dirichlet Splatting</b></em> is accepted by <em>SIGGRAPH Asia (Journal Track)</em>.<br>
+                  </p>
+                </div>
+              </div>
+
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[May 2026]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>FlowForm</b></em> is accepted by <em>SIGCOMM 2026</em>.<br>Congrats to Wuqiong!
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[May 2026]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>SNRFT</b></em> is accepted by <em>ICML 2026</em>.<br>Congrats to Yinyan!
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Dec 2025]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>KDC</b></em> is accepted by <em>NSDI 2026</em>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Nov 2025]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>RF Digital Twin</b></em> is accepted by <em>MobiCom 2026</em>.
+                  </p>
+                </div>
+              </div>
+
+
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Mar 2025]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>YORO</b></em> is accepted by <em>MobiSys 2025</em>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- News item -->
+              <div class="flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Feb 2025]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>RFScape</b></em> is accepted by <em>CVPR 2025</em>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- News item -->
+              <div class="news-old hidden flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Sept 2024]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>RFCanvas</b></em> is accepted by <em>SenSys 2024</em>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- News item -->
+              <div class="news-old hidden flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Sept 2023]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>RFGenesis</b></em> is accepted by <em>SenSys 2023</em>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- News item -->
+              <div class="news-old hidden flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Sept 2023]</span>
+                  <p class="text-slate-800 text-sm font-medium">I had a wonderful internship at <br><em><a
+                        href="https://www.microsoft.com/en-us/research/group/msr-asia-shanghai/"
+                        class="text-ag-blue hover:text-ag-blue-dark hover:underline">Microsoft Research Asia</a></em>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="news-old hidden flex items-start group">
+                <div class="flex-shrink-0 mt-1.5">
+                  <div class="w-2 h-2 rounded-full bg-ag-blue group-hover:scale-125 transition-transform"></div>
+                </div>
+                <div class="ml-4 flex items-start">
+                  <span class="text-ag-blue font-bold text-sm inline-block w-24 flex-shrink-0">[Feb 2023]</span>
+                  <p class="text-slate-800 text-sm font-medium">
+                    <em><b>MetaWave</b></em> is accepted by <em>NDSS 2023</em>.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button type="button" id="news-toggle"
+                class="text-xs font-bold text-ag-blue hover:text-ag-blue-dark cursor-pointer inline-flex items-center gap-1">
+                <span id="news-toggle-label">More</span>
+                <svg id="news-toggle-icon" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biography section -->
+        <div class="md:w-1/2">
+          <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+            <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+            Biography
+          </h2>
+
+          <div class="glass-panel p-6 rounded-xl mb-8">
+            <p class="text-slate-800 mb-4 leading-relaxed font-medium">
+              I am a fifth-year Ph.D. Candidate in <a href="https://cse.ucsd.edu/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">Computer Science and
+                Engineering</a> at <a href="https://ucsd.edu/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">UC San Diego</a> (expected graduation: 2027), advised by
+              <a href="http://xyzhang.ucsd.edu/index.html"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold whitespace-nowrap">Prof.&nbsp;Xinyu&nbsp;Zhang</a>. I also
+              collaborate closely with <a href="https://cseweb.ucsd.edu/~tzli/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold whitespace-nowrap">Prof.&nbsp;Tzu-Mao&nbsp;Li</a> on extending
+              differentiable rendering beyond the optical band to wave-based physics.
+            </p>
+            <p class="text-slate-800 leading-relaxed font-medium">
+              Previously, I earned my B.S. in Computer Science <em>with Distinction</em> in three years from the <a
+                href="http://www.buffalo.edu/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">University at Buffalo (SUNY)</a>,
+              advised by <a href="http://www.cse.buffalo.edu/~wenyaoxu"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold whitespace-nowrap">Prof.&nbsp;Wenyao&nbsp;Xu</a>, and
+              worked with <a href="https://cse.ucdenver.edu/~lizheng/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold whitespace-nowrap">Prof.&nbsp;Zhengxiong&nbsp;Li</a> at the
+              University of Colorado Denver META Lab. In Summer 2023, I interned in the Wireless Group at <a
+                href="https://www.microsoft.com/en-us/research/group/msr-asia-shanghai/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">Microsoft Research Asia</a>, mentored by
+              <a href="https://www.cs.utexas.edu/~lili/"
+                class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold whitespace-nowrap">Prof.&nbsp;Lili&nbsp;Qiu</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- My Research - Full Width -->
+      <div class="mt-12">
+        <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+          <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+          My Research
+        </h2>
+        <div class="glass-panel p-6 rounded-xl">
+          <p class="text-slate-800 leading-relaxed font-medium mb-4">
+            My research lies at the intersection of
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Wireless</span>,
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Systems</span>, and
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Graphics</span>.
+            I focus on bridging
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Differentiable Rendering</span>,
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Electromagnetic (RF) Simulation</span>, and
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Wireless System Design</span>
+            to enable physically-accurate, learning-based wireless channel modeling for 6G communication and sensing.
+          </p>
+          <p class="text-slate-800 leading-relaxed font-medium">
+            I am interested in both <span class="font-bold">physically-accurate mathematical modeling</span> (especially differentiable formulations) and <span class="font-bold">practical system implementation</span> with real-world efficiency and energy constraints. My vision is to leverage cross-disciplinary techniques to build complete
+            <span class="inline-block bg-slate-200 px-2.5 py-0.5 rounded-full text-sm font-semibold text-slate-800 whitespace-nowrap">Computational Wireless Systems</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education and Experience section -->
+  <section class="py-12 relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="md:flex md:space-x-12">
+        <!-- Education -->
+        <div class="md:w-1/2 mb-12 md:mb-0">
+          <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+            <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+            Education
+          </h2>
+
+          <div class="space-y-6">
+            <!-- Education item -->
+            <div class="glass-panel p-5 rounded-2xl flex items-center gap-6 hover:border-ag-blue/30 group">
+              <!-- Clean logo: removed border, shadow, and hover shadow -->
+              <div class="w-24 h-24 bg-white rounded-xl p-2 flex-shrink-0 flex items-center justify-center">
+                <img src="images/Education/UCSD.png" class="w-full h-full object-contain" alt="UCSD logo">
+              </div>
+              <div>
+                <p class="text-ag-blue text-sm font-bold mb-1">[Fall 2022 ~ 2027 (Expected)]</p>
+                <h3 class="font-bold text-slate-900 text-xl">UC San Diego</h3>
+                <p class="text-slate-700 font-medium">Ph.D. in Computer Science and Engineering</p>
+              </div>
+            </div>
+
+            <!-- Education item -->
+            <div class="glass-panel p-5 rounded-2xl flex items-center gap-6 hover:border-ag-blue/30 group">
+              <!-- Clean logo -->
+              <div class="w-24 h-24 bg-white rounded-xl p-2 flex-shrink-0 flex items-center justify-center">
+                <img src="images/Education/UB.jpg" class="w-full h-full object-contain" alt="UB logo">
+              </div>
+              <div>
+                <p class="text-ag-blue text-sm font-bold mb-1">[Aug 2018 ~ June 2021]</p>
+                <h3 class="font-bold text-slate-900 text-xl">University at Buffalo</h3>
+                <p class="text-slate-700 font-medium">B.S. in Computer Science <span class="text-slate-500 text-sm">(with Distinction)</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="md:w-1/2">
+          <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+            <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+            Experience
+          </h2>
+
+          <div class="space-y-6">
+            <!-- Experience item -->
+            <div class="glass-panel p-5 rounded-2xl flex items-center gap-6 hover:border-ag-blue/30 group">
+              <!-- Clean logo -->
+              <div class="w-24 h-24 bg-white rounded-xl p-2 flex-shrink-0 flex items-center justify-center">
+                <img src="images/Internship/Microsoft.png" class="w-full h-full object-contain" alt="Microsoft logo">
+              </div>
+              <div>
+                <p class="text-ag-blue text-sm font-bold mb-1">[June 2023 ~ Sept 2023]</p>
+                <h3 class="font-bold text-slate-900 text-xl">Microsoft Research Asia</h3>
+                <p class="text-slate-700 font-medium">Research Intern, Wireless Group. <br> Advised by <a
+                    href="https://www.cs.utexas.edu/~lili/"
+                    class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">Prof. Lili Qiu</a>.</p>
+              </div>
+            </div>
+
+            <!-- Experience item -->
+            <div class="glass-panel p-5 rounded-2xl flex items-center gap-6 hover:border-ag-blue/30 group">
+              <!-- Clean logo -->
+              <div class="w-24 h-24 bg-white rounded-xl p-2 flex-shrink-0 flex items-center justify-center">
+                <img src="images/Education/CUDenver.jpg" class="w-full h-full object-contain" alt="CU Denver logo">
+              </div>
+              <div>
+                <p class="text-ag-blue text-sm font-bold mb-1">[Aug 2021 ~ Aug 2022]</p>
+                <h3 class="font-bold text-slate-900 text-xl">META Lab, CU Denver</h3>
+                <p class="text-slate-700 font-medium">Researcher. Advised by <a
+                    href="https://cse.ucdenver.edu/~lizheng/"
+                    class="text-ag-blue hover:text-ag-blue-dark hover:underline font-bold">Prof. Zhengxiong Li</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications section with extended semi-transparent gradient background -->
+  <div class="bg-gradient-to-b from-gray-200/90 to-gray-300/90">
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <div class="flex items-baseline">
+            <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Selected Publications
+            </h2>
+            <a href="publications.html" class="ml-4 text-slate-600 font-bold hover:text-ag-blue transition-colors">(See
+              All &rarr;)</a>
+          </div>
+          <span class="text-xs text-slate-600 font-semibold">* Equal contribution</span>
+        </div>
+
+        <!-- Publication filter -->
+        <div class="flex flex-wrap gap-2 mb-6" id="pub-filter">
+          <button type="button" data-filter="lead-author"
+            class="filter-btn cursor-pointer inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-sm font-bold rounded-full bg-ag-blue text-white transition-all">
+            <span>Lead-Author</span>
+            <span class="filter-count inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-white/25 text-white text-xs">0</span>
+          </button>
+          <button type="button" data-filter="all"
+            class="filter-btn cursor-pointer inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-sm font-bold rounded-full bg-white border border-slate-300 text-slate-700 hover:border-ag-blue hover:text-ag-blue transition-all">
+            <span>All Selected</span>
+            <span class="filter-count inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-slate-200 text-slate-700 text-xs">0</span>
+          </button>
+          <button type="button" data-filter="rf-digital-twin"
+            class="filter-btn cursor-pointer inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-sm font-bold rounded-full bg-white border border-slate-300 text-slate-700 hover:border-ag-blue hover:text-ag-blue transition-all">
+            <span>RF Digital Twin</span>
+            <span class="filter-count inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-slate-200 text-slate-700 text-xs">0</span>
+          </button>
+          <button type="button" data-filter="metasurfaces"
+            class="filter-btn cursor-pointer inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-sm font-bold rounded-full bg-white border border-slate-300 text-slate-700 hover:border-ag-blue hover:text-ag-blue transition-all">
+            <span>Metasurfaces</span>
+            <span class="filter-count inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-slate-200 text-slate-700 text-xs">0</span>
+          </button>
+          <button type="button" data-filter="mobile-system"
+            class="filter-btn cursor-pointer inline-flex items-center gap-2 pl-4 pr-2 py-1.5 text-sm font-bold rounded-full bg-white border border-slate-300 text-slate-700 hover:border-ag-blue hover:text-ag-blue transition-all">
+            <span>Mobile &amp; Networked Systems</span>
+            <span class="filter-count inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-slate-200 text-slate-700 text-xs">0</span>
+          </button>
+        </div>
+
+        <div class="space-y-3">
+
+          <!-- Publication item - SIGGRAPH Asia 2026 (ACM TOG) -->
+          <div class="publication-card publication-card-highlight rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/DirichletSplat/pull.png"
+                  class="w-full h-auto max-h-60 object-contain rounded mix-blend-multiply" alt="Dirichlet Splatting publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">SIGGRAPH Asia 2026 (ACM TOG)</p>
+                  <a href="https://sa2026.conference-schedule.org/session/?sess=sess157" class="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full hover:bg-amber-100 hover:border-amber-400 transition-colors"><i class="fa fa-trophy"></i> Best Paper Award</a>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Dirichlet Splatting: Differentiable Rendering for Wave-Based Inverse Problems</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Wuqiong Zhao, Xinyu Zhang, Tzu-Mao Li
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://dirichlet.xingyuchen.me/"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Project Page</a>
+                    <a href="https://dirichlet.xingyuchen.me/static/pdf/Dirichlet_Splatting.pdf"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">PDF</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - MobiCom 2026 -->
+          <div class="publication-card publication-card-highlight rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/RFDT/pull.png"
+                  class="w-full h-auto max-h-60 object-contain rounded mix-blend-multiply" alt="RFDT publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">MobiCom 2026</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 11% (29 of 260)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Physically Accurate Differentiable Inverse Rendering for Radio Frequency Digital Twin</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Xinyu Zhang, Kai Zheng, Xinmin Fang, Tzu-Mao Li, Chris Xiaoxuan Lu, Zhengxiong Li
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://dl.acm.org/doi/10.1145/3795866.3796686"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">ACM DL</a>
+                    <a href="https://arxiv.org/abs/2603.18026"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">ArXiv</a>
+                    <a href="https://github.com/witwin-ai/witwin-channel"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">Code</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - SIGCOMM 2026 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="metasurfaces">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/FlowForm/pull.png"
+                  class="w-full h-auto max-h-60 object-contain rounded mix-blend-multiply" alt="FlowForm publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">SIGCOMM 2026</p>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">FlowForm: Scalable Passive Metasurface Network for mmWave Coverage Expansion</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  Wuqiong Zhao, Baicheng Chen, Kai Zheng, <b class="text-slate-900 font-black">Xingyu Chen</b>, Wenqian Zhang, Xinyu Zhang
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://today.ucsd.edu/story/inexpensive-reflective-tiles-pave-the-way-for-cost-effective-millimeter-wave-wireless-communications"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Press (UCSD Today)</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">Metasurfaces</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - ICML 2026 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/SNRFT/pull.png"
+                  class="w-full h-auto max-h-60 object-contain rounded mix-blend-multiply" alt="SNRFT publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">ICML 2026</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 26.6% (6352 of 23918)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Stochastic Neural Ray Tracing for Radio Frequency Channel Modeling</h3>
+                <p class="mb-2 text-slate-700 text-sm font-medium">
+                  Yinyan Bu, Jiajie Yu, <b class="text-slate-900 font-black">Xingyu Chen</b>, Bo Wen, Xinyu Zhang, Piya Pal
+                </p>
+                <div class="flex flex-wrap gap-1.5 justify-end">
+                  <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - NSDI 2026 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author mobile-system">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/KDC/pull.png"
+                  class="w-full h-auto max-h-60 object-contain rounded mix-blend-multiply" alt="KDC publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">NSDI 2026</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 22.1% (100 of 452)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">From Bits to Tokens: Knowledge-Driven Generative Communication of Multimodal Data</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Zihao Feng, Wuqiong Zhao, Jianrong Ding, Ke Sun, Xinyu Zhang
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://www.usenix.org/system/files/nsdi26-chen-xingyu.pdf"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">PDF</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">Mobile &amp; Networked Systems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - MobiSys 2025 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author mobile-system">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/YORO/pull.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="YORO publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">MobiSys 2025</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full"><i class="fa fa-trophy"></i> Best Artifact Honorable Mention</span>
+                    <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 18% (42 of 233)</span>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">You Only Render Once: Enhancing Energy and Computation Efficiency of Mobile Virtual Reality</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Xinmin Fang, Shuting Zhang, Xinyu Zhang, Liang He, Zhengxiong Li
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://yoro-vr.github.io/"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Project Page</a>
+                    <a href="https://arxiv.org/abs/2506.15183"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">ArXiv</a>
+                    <a href="https://www.uploadvr.com/you-only-render-once-vr-frame-rate-improving-technique/"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">Press (UploadVR)</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">Mobile &amp; Networked Systems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - CVPR 2025 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/RFScape/pull.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="RFScape publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">CVPR 2025</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 22.1% (2878 of 13008)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Radio Frequency Ray Tracing with Neural Object Representation for Enhanced RF Modeling</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Zihao Feng, Kun Qian, Xinyu Zhang
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://cvpr.thecvf.com/virtual/2025/poster/33757"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Project Page</a>
+                    <a href="https://arxiv.org/abs/2411.18635"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">ArXiv</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - MobiCom 2024 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="metasurfaces">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/AutoMS/pull.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="AutoMS publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">MobiCom 2024</p>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">AutoMS: Automated Service for mmWave Coverage Optimization using Low-cost Metasurfaces</h3>
+                <p class="mb-2 text-slate-700 text-sm font-medium">
+                  Ruichun Ma, Shicheng Zheng, Hao Pan, Lili Qiu, <b class="text-slate-900 font-black">Xingyu Chen</b>, Liangyu Liu, Yihong Liu, Wenjun Hu, Ju Ren
+                </p>
+                <div class="flex flex-wrap gap-1.5 justify-end">
+                  <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">Metasurfaces</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - SenSys 2024 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/RFCanvas/pull.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="RFCanvas publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">SenSys 2024</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 18.5% (58 of 313)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">RFCanvas: Modeling RF Channel by Fusing Visual Priors and Few-shot RF Measurements</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Zihao Feng, Ke Sun, Kun Qian, Xinyu Zhang
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://dl.acm.org/doi/abs/10.1145/3666025.3699351"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">PDF</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - SenSys 2023 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/RFGen/pull_wide.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="RFGen publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">SenSys 2023</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 19.0% (34 of 179)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">RF Genesis: Zero-Shot Generalization of mmWave Sensing through Simulation-Based Data Synthesis and Generative Diffusion Models</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen</b>, Xinyu Zhang
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://rfgen.xingyuchen.me/"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Project Page</a>
+                    <a href="files/Xingyu.Chen_SenSys23_RFGen.pdf"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">PDF</a>
+                    <a href="https://github.com/Asixa/RF-Genesis"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">Code</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publication item - NDSS 2023 -->
+          <div class="publication-card rounded-2xl overflow-hidden transition-all duration-300 group" data-tags="lead-author metasurfaces rf-digital-twin">
+            <div class="md:flex">
+              <div class="md:w-1/4 p-4 flex items-center justify-center bg-slate-50">
+                <img src="images/Publications/Metawave/pull_wide.png"
+                  class="w-full h-auto max-h-40 object-contain rounded mix-blend-multiply" alt="MetaWave publication">
+              </div>
+              <div class="p-6 md:w-3/4">
+                <div class="flex flex-row flex-wrap justify-between items-center gap-2 mb-2 bg-blue-50 px-3 py-1 rounded-lg">
+                  <p class="text-ag-blue font-black text-lg tracking-tight">NDSS 2023</p>
+                  <span class="text-xs text-ag-blue/80 font-semibold whitespace-normal text-right bg-white/80 px-2 py-0.5 rounded">Acceptance Rate: 16.2% (94 of 581)</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">MetaWave: Attacking mmWave Sensing with Meta-material-enhanced Tags</h3>
+                <p class="mb-4 text-slate-700 text-sm font-medium">
+                  <b class="text-slate-900 font-black">Xingyu Chen*</b>, <a href="https://cse.ucdenver.edu/~lizheng/" class="text-slate-700 hover:text-ag-blue hover:underline">Zhengxiong Li*</a>, <a href="https://baichengchen.github.io/" class="text-slate-700 hover:text-ag-blue hover:underline">Baicheng Chen*</a>, Yi Zhu, Chris Xiaoxuan Lu, Zhengyu Peng, Feng Lin, <a href="https://cse.buffalo.edu/~wenyaoxu/" class="text-slate-700 hover:text-ag-blue hover:underline">Wenyao Xu</a>, Kui Ren, Chunming Qiao
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://www.ndss-symposium.org/ndss-paper/metawave-attacking-mmwave-sensing-with-meta-material-enhanced-tags/"
+                      class="text-xs font-bold text-ag-blue bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Paper Page</a>
+                    <a href="files/ndss23-fall-final348.pdf"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">PDF (Hi-Res)</a>
+                    <a href="https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f348_paper.pdf"
+                      class="text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-all">PDF (Lo-Res)</a>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">Metasurfaces</span>
+                    <span class="inline-block bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded-full border border-slate-200">RF Digital Twin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards & Grants and Professional Service -->
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+        <div class="md:flex md:space-x-12">
+          <div class="md:w-1/2">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Awards &amp; Grants
+            </h2>
+            <div class="space-y-3.5">
+              <div class="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-ag-blue/30 transition-colors">
+                <img src="images/icons/acm.png" class="w-10 h-10 rounded" alt="ACM">
+                <div>
+                  <h3 class="font-bold text-slate-900">Best Paper Award</h3>
+                  <p class="text-slate-700 text-sm font-medium">ACM SIGGRAPH Asia 2026</p>
+                </div>
+              </div>
+              <div class="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-ag-blue/30 transition-colors">
+                <img src="images/icons/acm.png" class="w-10 h-10 rounded" alt="ACM">
+                <div>
+                  <h3 class="font-bold text-slate-900">Best Artifact Honorable Mention</h3>
+                  <p class="text-slate-700 text-sm font-medium">ACM MobiSys 2025</p>
+                </div>
+              </div>
+              <div class="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-ag-blue/30 transition-colors">
+                <img src="images/icons/ucsd.svg" class="w-10 h-10 object-contain" alt="UCSD">
+                <div>
+                  <h3 class="font-bold text-slate-900">Travel Grants</h3>
+                  <p class="text-slate-700 text-sm font-medium">UC San Diego GPSA &amp; ACM SenSys 2023 (NSF)</p>
+                </div>
+              </div>
+              <div class="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-ag-blue/30 transition-colors">
+                <img src="images/icons/ieee.webp" class="w-10 h-10 rounded" alt="IEEE">
+                <div>
+                  <h3 class="font-bold text-slate-900">Best Student Paper Award</h3>
+                  <p class="text-slate-700 text-sm font-medium">IEEE ICHI 2022</p>
+                </div>
+              </div>
+              <div class="glass-panel p-4 rounded-xl flex items-center gap-4 hover:border-ag-blue/30 transition-colors">
+                <img src="images/icons/acm.png" class="w-10 h-10 rounded" alt="ACM">
+                <div>
+                  <h3 class="font-bold text-slate-900">Best Paper Award</h3>
+                  <p class="text-slate-700 text-sm font-medium">ACM SenSys 2019</p>
+                </div>
+              </div>
+
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-2.5 text-lg">Grants &amp; Proposal Writing</h3>
+                <ul class="space-y-2.5 text-slate-700 text-sm font-medium">
+                  <li>
+                    <span class="font-bold text-slate-900">Amazon Research Gift ($80,000)</span>, 2026<br>
+                    <span class="text-slate-600">Role: <span class="font-semibold text-ag-blue">Lead proposal writer</span> (PI: Prof. Xinyu Zhang)</span>
+                  </li>
+                  <li>
+                    <span class="font-bold text-slate-900">NSF NeTS Medium ($900,000)</span>, 2024–2028<br>
+                    <span class="text-slate-600">Role: Major contributor to proposal development &amp; writing (<a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2403124" class="text-ag-blue hover:underline font-semibold">Award #2403124</a>; PIs: Prof. Kun Qian, Prof. Xinyu Zhang)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:w-1/2 mt-8 md:mt-0">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Professional Service
+            </h2>
+            <div class="space-y-4">
+              <!-- Artifact Evaluation Committee -->
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-3 text-lg">Artifact Evaluation Committee</h3>
+                <ul class="space-y-1.5 text-slate-700 text-sm font-medium">
+                  <li>• ACM MobiCom 2023</li>
+                  <li>• ACM MobiSys 2022</li>
+                  <li>• ACM SenSys/BuildSys Workshop on Data (DATA 2022)</li>
+                </ul>
+              </div>
+
+              <!-- Journal and Magazine Reviewer -->
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-3 text-lg">Journal &amp; Magazine Reviewer</h3>
+                <ul class="space-y-1.5 text-slate-700 text-sm font-medium">
+                  <li>• ACM IMWUT / UbiComp</li>
+                  <li>• IEEE Journal on Selected Areas in Communications (JSAC)</li>
+                  <li>• IEEE Transactions on Mobile Computing (TMC)</li>
+                  <li>• IEEE Transactions on Communications (TCOM)</li>
+                  <li>• IEEE Transactions on Robotics (T-RO)</li>
+                  <li>• IEEE Transactions on Services Computing (TSC)</li>
+                  <li>• IEEE Network Magazine</li>
+                </ul>
+              </div>
+
+              <!-- Conference Reviewer -->
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-3 text-lg">Conference Reviewer</h3>
+                <ul class="space-y-1.5 text-slate-700 text-sm font-medium">
+                  <li>• IEEE PIMRC 2025</li>
+                  <li>• IEEE GLOBECOM 2023 (CISS)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Talks, Press, Teaching & Research Software, Mentorship -->
+    <section class="py-12">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+        <div class="md:flex md:space-x-12">
+          <div class="md:w-1/2">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Talks, Press &amp; Teaching
+            </h2>
+            <div class="space-y-4">
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-3 text-lg">Selected Invited Talks</h3>
+                <ul class="space-y-2.5 text-slate-700 text-sm font-medium">
+                  <li>
+                    <div class="flex justify-between items-baseline gap-2">
+                      <span class="font-bold text-slate-900">Apple</span>
+                      <span class="text-xs font-bold text-ag-blue shrink-0">Apr 2026</span>
+                    </div>
+                    <p class="text-slate-600 text-xs mt-0.5">&ldquo;RF Digital Twin: A Physics-Grounded Framework for Simulation and Inverse Design of Wireless Systems&rdquo; &amp; &ldquo;From Bits to Tokens: Knowledge-Driven Generative Communication&rdquo;</p>
+                  </li>
+                  <li>
+                    <div class="flex justify-between items-baseline gap-2">
+                      <span class="font-bold text-slate-900">Amazon Lab126</span>
+                      <span class="text-xs font-bold text-ag-blue shrink-0">Apr 2026</span>
+                    </div>
+                    <p class="text-slate-600 text-xs mt-0.5">&ldquo;Radio Frequency Digital Twin&rdquo;</p>
+                  </li>
+                  <li>
+                    <div class="flex justify-between items-baseline gap-2">
+                      <span class="font-bold text-slate-900">UC San Diego, CSE 291 Pixel Cafe Seminar</span>
+                      <span class="text-xs font-bold text-ag-blue shrink-0">Apr 2026</span>
+                    </div>
+                    <p class="text-slate-600 text-xs mt-0.5">&ldquo;Differentiable Rendering of Radio Frequency&rdquo;</p>
+                  </li>
+                  <li>
+                    <div class="flex justify-between items-baseline gap-2">
+                      <span class="font-bold text-slate-900">Samsung Research America, SPARK Session</span>
+                      <span class="text-xs font-bold text-ag-blue shrink-0">Mar 2026</span>
+                    </div>
+                    <p class="text-slate-600 text-xs mt-0.5">&ldquo;From Bits to Tokens: Knowledge-Driven Generative Communication of Multimodal Data&rdquo;</p>
+                  </li>
+                  <li>
+                    <div class="flex justify-between items-baseline gap-2">
+                      <span class="font-bold text-slate-900">UC San Diego, Center for Wireless Communications (CWC)</span>
+                      <span class="text-xs font-bold text-ag-blue shrink-0">Mar 2026</span>
+                    </div>
+                    <p class="text-slate-600 text-xs mt-0.5">&ldquo;Differentiable Radio Frequency Digital Twin&rdquo;</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-3 text-lg">Selected Press</h3>
+                <ul class="space-y-2.5 text-slate-700 text-sm font-medium">
+                  <li>
+                    • <a href="https://today.ucsd.edu/story/inexpensive-reflective-tiles-pave-the-way-for-cost-effective-millimeter-wave-wireless-communications"
+                        class="font-bold text-ag-blue hover:underline">UC San Diego Today</a>,
+                    &ldquo;Inexpensive Reflective Tiles Pave the Way for Cost Effective Millimeter Wave Wireless Communications,&rdquo; Aug 2026 <span class="text-slate-500 text-xs">(also covered by TechXplore &amp; EurekAlert!)</span>
+                  </li>
+                  <li>
+                    • <a href="https://www.uploadvr.com/you-only-render-once-vr-frame-rate-improving-technique/"
+                        class="font-bold text-ag-blue hover:underline">UploadVR</a>,
+                    &ldquo;YORO Increases VR Frame Rates By Rendering One Eye &amp; Synthesizing The Other,&rdquo; Aug 2025
+                  </li>
+                </ul>
+              </div>
+
+              <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors">
+                <h3 class="font-bold text-slate-900 mb-2 text-lg">Teaching Experience</h3>
+                <p class="text-slate-700 text-sm font-semibold mb-2">Teaching Assistant, University of Colorado Denver</p>
+                <ul class="space-y-1.5 text-slate-700 text-sm font-medium">
+                  <li class="flex justify-between gap-2">
+                    <span>• <span class="font-semibold">CSCI 4773/5773</span> Introduction to Emerging System Security</span>
+                    <span class="text-xs font-bold text-slate-500 shrink-0">Spring 2022</span>
+                  </li>
+                  <li class="flex justify-between gap-2">
+                    <span>• <span class="font-semibold">CSCI 4771/5771</span> Introduction to Mobile Computing</span>
+                    <span class="text-xs font-bold text-slate-500 shrink-0">Fall 2021</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:w-1/2 mt-8 md:mt-0">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Open-Source Research Software
+            </h2>
+            <div class="relative rounded-xl overflow-hidden shadow-md" style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 200" style="opacity: 0.3;">
+                <defs>
+                  <linearGradient id="wg1" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(0,255,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(0,255,255,0.7)"/>
+                    <stop offset="75%" stop-color="rgba(0,255,255,0.7)"/>
+                    <stop offset="100%" stop-color="rgba(0,255,255,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,255,255,0.6)"/>
+                    <stop offset="75%" stop-color="rgba(255,255,255,0.6)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg3" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,220,100,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,220,100,0.65)"/>
+                    <stop offset="75%" stop-color="rgba(255,220,100,0.65)"/>
+                    <stop offset="100%" stop-color="rgba(255,220,100,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg4" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,150,220,0)"/>
+                    <stop offset="25%" stop-color="rgba(255,150,220,0.7)"/>
+                    <stop offset="75%" stop-color="rgba(255,150,220,0.7)"/>
+                    <stop offset="100%" stop-color="rgba(255,150,220,0)"/>
+                  </linearGradient>
+                  <linearGradient id="wg5" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(100,200,255,0)"/>
+                    <stop offset="25%" stop-color="rgba(100,200,255,0.6)"/>
+                    <stop offset="75%" stop-color="rgba(100,200,255,0.6)"/>
+                    <stop offset="100%" stop-color="rgba(100,200,255,0)"/>
+                  </linearGradient>
+                  <filter id="wglow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Diagonal sine waves from upper-right towards lower-left -->
+                <path d="M450,-20 C420,0 400,40 370,50 S320,40 290,70 S240,100 210,100 S160,80 130,120 S80,160 50,160 S0,140 -30,180" stroke="url(#wg1)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
+                <path d="M470,0 C440,20 420,55 390,60 S340,45 310,80 S260,115 230,110 S180,85 150,130 S100,175 70,170 S20,145 -10,195" stroke="url(#wg2)" stroke-width="2" fill="none" filter="url(#wglow)"/>
+                <path d="M460,-40 C430,-20 410,20 380,30 S330,20 300,55 S250,90 220,85 S170,60 140,105 S90,150 60,145 S10,120 -20,165" stroke="url(#wg3)" stroke-width="2.5" fill="none" filter="url(#wglow)"/>
+                <path d="M480,10 C450,30 430,70 400,75 S350,55 320,95 S270,135 240,125 S190,95 160,145 S110,195 80,185 S30,155 0,205" stroke="url(#wg4)" stroke-width="2.8" fill="none" filter="url(#wglow)"/>
+                <path d="M440,-50 C410,-30 390,10 360,20 S310,10 280,45 S230,80 200,75 S150,50 120,95 S70,140 40,135 S-10,110 -40,155" stroke="url(#wg5)" stroke-width="2" fill="none" filter="url(#wglow)"/>
+              </svg>
+              <div class="relative z-10 p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <a href="https://witwin.ai" target="_blank" rel="noopener" class="text-2xl font-black text-white tracking-tight hover:opacity-80 transition-opacity">
+                      WiTwin<span class="text-cyan-400">.AI</span>
+                    </a>
+                    <p class="text-slate-300 text-sm mt-1">
+                      Open-source differentiable RF simulation platform built on RFDT (MobiCom 2026) for wireless digital twins and inverse rendering.
+                    </p>
+                  </div>
+                  <a href="https://witwin.ai" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm px-4 py-2 rounded-full font-semibold transition-all">
+                    <span>Explore</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </a>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-3.5 pt-3 border-t border-white/10 text-xs font-semibold">
+                  <a href="https://github.com/witwin-ai/witwin-maxwell" target="_blank" rel="noopener" class="text-slate-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors">WiTwin-Maxwell</a>
+                  <a href="https://github.com/witwin-ai/witwin-radar" target="_blank" rel="noopener" class="text-slate-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors">WiTwin-Radar</a>
+                  <a href="https://github.com/Asixa/RayD" target="_blank" rel="noopener" class="text-slate-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors">RayD</a>
+                  <a href="https://github.com/Asixa/DiffASM" target="_blank" rel="noopener" class="text-slate-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors">DiffASM</a>
+                  <a href="projects.html" class="text-cyan-300 hover:underline px-1.5 py-1 ml-auto">All Projects &rarr;</a>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="text-2xl font-bold mt-8 mb-6 text-slate-900 flex items-center">
+              <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+              Mentorship
+            </h2>
+            <div class="glass-panel p-5 rounded-xl hover:border-ag-blue/30 transition-colors space-y-4">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Graduate Students</h3>
+                <ul class="space-y-2 text-slate-700 text-sm font-medium">
+                  <li>
+                    <a href="https://zihaofeng.com/"
+                      class="font-bold text-ag-blue hover:text-ag-blue-dark hover:underline">Zihao Feng</a>
+                    <span class="text-slate-700"> — UCSD M.S. &rarr; <b>USC Ph.D.</b></span>
+                    <span class="block text-xs text-slate-500">Co-authored NSDI '26, CVPR '25, SenSys '24; first author of MobiCom PICASSO '24</span>
+                  </li>
+                  <li>
+                    <a href="https://www.linkedin.com/in/wenxuan-guo-a4ba72265"
+                      class="font-bold text-ag-blue hover:text-ag-blue-dark hover:underline">Wenxuan Guo</a>
+                    <span class="text-slate-600"> — UCSD M.S.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200/70">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Undergraduate &amp; Long-Term Mentees</h3>
+                <ul class="space-y-2 text-slate-700 text-sm font-medium">
+                  <li>
+                    <a href="https://fangxm.me/"
+                      class="font-bold text-ag-blue hover:text-ag-blue-dark hover:underline">Xinmin Fang</a>
+                    <span class="text-slate-700"> — Long-term mentee through B.S. &rarr; <b>CU Denver Ph.D.</b></span>
+                    <span class="block text-xs text-slate-500">Co-authored MobiCom '26 and MobiSys '25 papers, plus two SenSys '21 demos</span>
+                  </li>
+                  <li>
+                    <span class="font-bold text-slate-900">Yuvraj Bhatia</span>
+                    <span class="text-slate-600"> — UCSD CS B.S. (RF Digital Twin)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200/70">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">K–12 Outreach</h3>
+                <p class="text-slate-700 text-sm font-medium">
+                  <span class="font-bold text-slate-900">David Lee Mayen &amp; Vania Reyes Cruz</span>
+                  <span class="text-slate-600"> — ENLACE 2026 High-School Researchers (RF simulation for smart homes)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-400 py-8 mt-12 bg-gray-300/90">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 text-center">
+        <p class="text-slate-600 text-sm">Copyright &copy; Xingyu Chen 2026.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('mobile-menu-button').addEventListener('click', function () {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Avatar easter egg
+    const urlParams = new URLSearchParams(window.location.search);
+    const avator = urlParams.get('avator')
+    if (avator == "robot")
+      document.getElementById("avator").src = "images/A-R.jpg";
+
+    // News More/Less toggle
+    (function () {
+      const btn = document.getElementById('news-toggle');
+      if (!btn) return;
+      const label = document.getElementById('news-toggle-label');
+      const icon = document.getElementById('news-toggle-icon');
+      const items = document.querySelectorAll('.news-old');
+      let expanded = false;
+      btn.addEventListener('click', () => {
+        expanded = !expanded;
+        items.forEach(el => el.classList.toggle('hidden', !expanded));
+        label.textContent = expanded ? 'Less' : 'More';
+        icon.style.transform = expanded ? 'rotate(180deg)' : '';
+      });
+    })();
+
+    // Publication filter
+    (function () {
+      const filterBar = document.getElementById('pub-filter');
+      if (!filterBar) return;
+      const buttons = filterBar.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.publication-card');
+      const activeBtnCls = ['bg-ag-blue', 'text-white'];
+      const inactiveBtnCls = ['bg-white', 'border', 'border-slate-300', 'text-slate-700', 'hover:border-ag-blue', 'hover:text-ag-blue'];
+      const activeCountCls = ['bg-white/25', 'text-white'];
+      const inactiveCountCls = ['bg-slate-200', 'text-slate-700'];
+
+      // Compute counts
+      buttons.forEach(btn => {
+        const filter = btn.dataset.filter;
+        const count = (filter === 'all')
+          ? cards.length
+          : Array.from(cards).filter(c => (c.dataset.tags || '').split(/\s+/).includes(filter)).length;
+        const countEl = btn.querySelector('.filter-count');
+        if (countEl) countEl.textContent = count;
+      });
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach(b => {
+            const countEl = b.querySelector('.filter-count');
+            if (b === btn) {
+              b.classList.add(...activeBtnCls);
+              b.classList.remove(...inactiveBtnCls);
+              if (countEl) {
+                countEl.classList.add(...activeCountCls);
+                countEl.classList.remove(...inactiveCountCls);
+              }
+            } else {
+              b.classList.remove(...activeBtnCls);
+              b.classList.add(...inactiveBtnCls);
+              if (countEl) {
+                countEl.classList.remove(...activeCountCls);
+                countEl.classList.add(...inactiveCountCls);
+              }
+            }
+          });
+          cards.forEach(card => {
+            const tags = (card.dataset.tags || '').split(/\s+/);
+            card.style.display = (filter === 'all' || tags.includes(filter)) ? '' : 'none';
+          });
+        });
+      });
+
+      filterBar.querySelector('[data-filter="lead-author"]')?.click();
+    })();
+
+  </script>
+</body>
+
+</html>

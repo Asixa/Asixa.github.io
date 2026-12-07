@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description"
+    content="Full list of publications and patents by Xingyu Chen (UC San Diego CSE) across SIGGRAPH Asia, MobiCom, NSDI, SIGCOMM, MobiSys, CVPR, ICML, SenSys, and NDSS.">
+  <meta name="author" content="Xingyu Chen">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publications | Xingyu Chen">
+  <meta property="og:description"
+    content="Full publication and patent list of Xingyu Chen, Ph.D. Candidate at UC San Diego.">
+  <meta property="og:url" content="https://xingyuchen.me/publications.html">
+  <meta property="og:image" content="https://xingyuchen.me/images/A2024_2.jpg">
+  <link rel="icon" type="image/png" href="images/UCSD.png">
+  <title>Publications | Xingyu Chen</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ag-light': '#f8fafc', // Slate-50
+            'ag-blue': '#1d4ed8', // Blue-700 (Darker Tech Blue)
+            'ag-blue-dark': '#1e3a8a', // Blue-900
+            'ag-text-main': '#0f172a', // Slate-900 (Deep Black)
+            'ag-text-sub': '#334155', // Slate-700 (Dark Grey)
+            'ucsd-navy': '#182B49',
+            'ucsd-gold': '#FFCD00',
+          },
+          fontFamily: {
+            'manrope': ['Manrope', 'sans-serif'],
+          },
+          backdropBlur: {
+            'xs': '2px',
+            'xl': '24px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <style>
+    body {
+      background-color: #e5e7eb;
+      color: #0f172a;
+      /* Deep Black */
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .glass-panel:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #e5e7eb;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GFT6W2998P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-GFT6W2998P');
+  </script>
+</head>
+
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Navigation -->
+  <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="flex justify-between h-20">
+        <div class="flex items-center">
+          <a href="index.html"
+            class="text-slate-900 text-2xl font-extrabold tracking-tight hover:text-ag-blue transition-colors">Xingyu
+            Chen</a>
+        </div>
+        <div class="hidden md:flex items-center">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="index.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Home</a>
+            <a href="projects.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Projects</a>
+            <a href="#" class="text-ag-blue bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Publications</a>
+          </div>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button type="button" class="text-slate-600 hover:text-ag-blue focus:outline-none" id="mobile-menu-button">
+            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="hidden md:hidden glass-panel border-t-0" id="mobile-menu">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Home</a>
+        <a href="projects.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Projects</a>
+        <a href="#" class="text-ag-blue block px-3 py-2 rounded-full text-base font-bold bg-blue-50">Publications</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-32 pb-10 relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+
+      <!-- Conference Papers -->
+      <div class="mb-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+            <span class="bg-ag-blue w-2 h-8 rounded-full mr-3"></span>
+            Conference Papers
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+            * Equal contribution &middot;
+            <a href="https://scholar.google.com/citations?user=S4h-eTMAAAAJ&hl=en"
+              class="text-ag-blue hover:underline">Google Scholar Profile &rarr;</a>
+          </p>
+        </div>
+
+        <div class="bg-white/60 border border-white/50 rounded-xl px-5 divide-y divide-slate-300/60">
+          <!-- C18 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C18]</span> Wuqiong Zhao, Baicheng Chen, Kai Zheng,
+              <strong class="text-slate-900">Xingyu Chen</strong>, Wenqian Zhang, Xinyu Zhang.
+              &ldquo;FlowForm: Scalable Passive Metasurface Network for mmWave Coverage Expansion.&rdquo;
+              In Proceedings of the ACM SIGCOMM 2026 Conference
+              (<span class="font-bold text-ag-blue">SIGCOMM</span> 2026).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://today.ucsd.edu/story/inexpensive-reflective-tiles-pave-the-way-for-cost-effective-millimeter-wave-wireless-communications"
+                class="font-semibold text-ag-blue hover:underline">[Press (UCSD Today)]</a>
+            </div>
+          </div>
+
+          <!-- C17 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C17]</span> Yinyan Bu, Jiajie Yu, <strong class="text-slate-900">Xingyu Chen</strong>,
+              Bo Wen, Xinyu Zhang, Piya Pal.
+              &ldquo;Stochastic Neural Ray Tracing for Radio Frequency Channel Modeling.&rdquo;
+              In Proceedings of the 43rd International Conference on Machine Learning
+              (<span class="font-bold text-ag-blue">ICML</span> 2026).
+            </p>
+          </div>
+
+          <!-- C16 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C16]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xinyu Zhang, Kai Zheng, Xinmin Fang, Tzu-Mao Li, Chris Xiaoxuan Lu, Zhengxiong Li.
+              &ldquo;Physically Accurate Differentiable Inverse Rendering for Radio Frequency Digital Twin.&rdquo;
+              In Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking
+              (<span class="font-bold text-ag-blue">MobiCom</span> 2026).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://dl.acm.org/doi/10.1145/3795866.3796686"
+                class="font-semibold text-ag-blue hover:underline">[ACM DL]</a>
+              <a href="https://arxiv.org/abs/2603.18026"
+                class="font-semibold text-ag-blue hover:underline">[ArXiv]</a>
+              <a href="https://github.com/witwin-ai/witwin-channel"
+                class="font-semibold text-ag-blue hover:underline">[Code]</a>
+            </div>
+          </div>
+
+          <!-- C15 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C15]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Zihao Feng, Wuqiong Zhao, Jianrong Ding, Ke Sun, Xinyu Zhang.
+              &ldquo;From Bits to Tokens: Knowledge-Driven Generative Communication of Multimodal Data.&rdquo;
+              In Proceedings of the 23rd USENIX Symposium on Networked Systems Design and Implementation
+              (<span class="font-bold text-ag-blue">NSDI</span> 2026).
+              <br><span class="text-xs text-slate-500 italic">Previously titled: &ldquo;Efficient and Resilient Sensor Data Delivery through Knowledge-Driven Communication&rdquo;</span>
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://www.usenix.org/system/files/nsdi26-chen-xingyu.pdf"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+            </div>
+          </div>
+
+          <!-- C14 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C14]</span> Yadong Li, Shuning Wang, Yongjian Fu, Justin Chen,
+              <strong class="text-slate-900">Xingyu Chen</strong>, Ju Ren, Xinyu Zhang, Akshay Gadre, Ke Sun.
+              &ldquo;UltraPoser: Pushing the Limits of IMU-based Full-Body Pose Estimation with Ultrasound Sensing on Consumer
+              Wearables.&rdquo;
+              In ACM Symposium on User Interface Software and Technology
+              (<span class="font-bold text-ag-blue">UIST</span> 2025).
+            </p>
+          </div>
+
+          <!-- C13 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C13]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xinmin Fang, Shuting Zhang, Xinyu Zhang, Liang He, Zhengxiong Li.
+              &ldquo;You Only Render Once: Enhancing Energy and Computation Efficiency of Mobile Virtual Reality.&rdquo;
+              In Proceedings of the 23rd ACM International Conference on Mobile Systems, Applications, and Services
+              (<span class="font-bold text-ag-blue">MobiSys</span> 2025).
+              <span class="text-red-700 font-bold ml-1"><i class="fa fa-trophy"></i> Best Artifact Honorable Mention</span>
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://yoro-vr.github.io/"
+                class="font-semibold text-ag-blue hover:underline">[Project Page]</a>
+              <a href="https://arxiv.org/abs/2506.15183"
+                class="font-semibold text-ag-blue hover:underline">[ArXiv]</a>
+              <a href="https://www.uploadvr.com/you-only-render-once-vr-frame-rate-improving-technique/"
+                class="font-semibold text-ag-blue hover:underline">[Press (UploadVR)]</a>
+            </div>
+          </div>
+
+          <!-- C12 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C12]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Zihao Feng, Kun Qian, Xinyu Zhang.
+              &ldquo;Radio Frequency Ray Tracing with Neural Object Representation for Enhanced RF Modeling.&rdquo;
+              In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+              (<span class="font-bold text-ag-blue">CVPR</span> 2025).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://cvpr.thecvf.com/virtual/2025/poster/33757"
+                class="font-semibold text-ag-blue hover:underline">[Project Page]</a>
+              <a href="https://arxiv.org/abs/2411.18635"
+                class="font-semibold text-ag-blue hover:underline">[ArXiv]</a>
+            </div>
+          </div>
+
+          <!-- C11 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C11]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Zihao Feng, Ke Sun, Kun Qian, Xinyu Zhang.
+              &ldquo;RFCanvas: Modeling RF Channel by Fusing Visual Priors and Few-shot RF Measurements.&rdquo;
+              In Proceedings of the 22nd ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2024).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://dl.acm.org/doi/abs/10.1145/3666025.3699351"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+            </div>
+          </div>
+
+          <!-- C10 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C10]</span> Ruichun Ma, Shicheng Zheng, Hao Pan, Lili Qiu,
+              <strong class="text-slate-900">Xingyu Chen</strong>, Liangyu Liu, Yihong Liu, Wenjun Hu, Ju Ren.
+              &ldquo;AutoMS: Automated Service for mmWave Coverage Optimization using Low-cost Metasurfaces.&rdquo;
+              In Proceedings of the 30th Annual International Conference on Mobile Computing and Networking
+              (<span class="font-bold text-ag-blue">MobiCom</span> 2024).
+            </p>
+          </div>
+
+          <!-- C9 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C9]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xinyu Zhang.
+              &ldquo;RF Genesis: Zero-Shot Generalization of mmWave Sensing through Simulation-Based Data Synthesis and
+              Generative Diffusion Models.&rdquo;
+              In Proceedings of the 21st ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2023).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://rfgen.xingyuchen.me/"
+                class="font-semibold text-ag-blue hover:underline">[Project Page]</a>
+              <a href="files/Xingyu.Chen_SenSys23_RFGen.pdf"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+              <a href="https://github.com/Asixa/RF-Genesis"
+                class="font-semibold text-ag-blue hover:underline">[Code]</a>
+            </div>
+          </div>
+
+          <!-- C8 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C8]</span> <strong class="text-slate-900">Xingyu Chen*</strong>,
+              Zhengxiong Li*, Baicheng Chen*, Yi Zhu, Chris Xiaoxuan Lu, Zhengyu Peng, Feng Lin, Wenyao Xu, Kui Ren,
+              Chunming Qiao.
+              &ldquo;MetaWave: Attacking mmWave Sensing with Meta-material-enhanced Tags.&rdquo;
+              In Proceedings of the Network and Distributed System Security Symposium
+              (<span class="font-bold text-ag-blue">NDSS</span> 2023).
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://www.ndss-symposium.org/ndss-paper/metawave-attacking-mmwave-sensing-with-meta-material-enhanced-tags/"
+                class="font-semibold text-ag-blue hover:underline">[Paper Page]</a>
+              <a href="files/ndss23-fall-final348.pdf"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+            </div>
+          </div>
+
+          <!-- C7 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C7]</span> Chenhan Xu, Huining Li, Zhengxiong Li, <strong
+                class="text-slate-900">Xingyu Chen</strong>, Aditya Singh Rathore, Hanbin Zhang, Kun Wang, and Wenyao
+              Xu.
+              &ldquo;The Visual Accelerometer: A High-fidelity Optic-to-Inertial Transformation Framework for Wearable Health
+              Computing.&rdquo;
+              In Proceedings of the IEEE International Conference on Healthcare Informatics
+              (<span class="font-bold text-ag-blue">ICHI</span> 2022). <span
+                class="text-red-700 font-bold ml-1"><i class="fa fa-trophy"></i> Best Student Paper Award</span>
+            </p>
+          </div>
+
+          <!-- C6 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C6]</span> Zhengxiong Li, Baicheng Chen, <strong
+                class="text-slate-900">Xingyu Chen</strong>, Chenhan Xu, Yuyang Chen, Feng Lin, Changzhi Li, Karthik
+              Dantu, Kui Ren, and Wenyao Xu.
+              &ldquo;Reliable Digital Forensics in the Air: Exploring an RF-based Drone Identification System.&rdquo;
+              Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies
+              (<span class="font-bold text-ag-blue">UbiComp / IMWUT</span>), 6(2):1–25, 2022.
+            </p>
+          </div>
+
+          <!-- C5 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C5]</span> Zhengxiong Li, Baicheng Chen, <strong
+                class="text-slate-900">Xingyu Chen</strong>, Huining Li, Chenhan Xu, Feng Lin, Chris Xiaoxuan Lu, Kui
+              Ren, and Wenyao Xu.
+              &ldquo;SpiralSpy: Exploring a Stealthy and Practical Covert Channel to Attack Air-gapped Computing Devices via
+              mmWave Sensing.&rdquo;
+              In Proceedings of the Network and Distributed System Security Symposium
+              (<span class="font-bold text-ag-blue">NDSS</span> 2022).
+            </p>
+          </div>
+
+          <!-- C4 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C4]</span> Chenhan Xu, Huining Li, Zhengxiong Li, Hanbin Zhang,
+              Aditya Singh Rathore, <strong class="text-slate-900">Xingyu Chen</strong>, Kun Wang, Ming-Chun Huang, and
+              Wenyao Xu.
+              &ldquo;CardiacWave: A mmWave-based Scheme of Non-Contact and High-Definition Heart Activity Computing.&rdquo;
+              Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies
+              (<span class="font-bold text-ag-blue">UbiComp / IMWUT</span>), 5(3):1–26, 2021.
+            </p>
+          </div>
+
+          <!-- C3 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C3]</span> Baicheng Chen, Huining Li, Zhengxiong Li, <strong
+                class="text-slate-900">Xingyu Chen</strong>, Chenhan Xu, and Wenyao Xu.
+              &ldquo;ThermoWave: A New Paradigm of Wireless Passive Temperature Monitoring via mmWave Sensing.&rdquo;
+              In Proceedings of the 26th Annual International Conference on Mobile Computing and Networking
+              (<span class="font-bold text-ag-blue">MobiCom</span> 2020), pp. 1–14.
+            </p>
+          </div>
+
+          <!-- C2 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C2]</span> Hanbin Zhang, Gabriel Guo, Emery Comstock, Baicheng Chen,
+              <strong class="text-slate-900">Xingyu Chen</strong>, Chen Song, Jerry Ajay, Jeanne Langan, Sutanuka Bhattacharjya, Lora Cavuoto, and Wenyao Xu.
+              &ldquo;RehabPhone: A Software-Defined Tool using 3D Printing and Smartphones for Personalized Home-based
+              Rehabilitation.&rdquo;
+              In Proceedings of the 18th International Conference on Mobile Systems, Applications, and Services
+              (<span class="font-bold text-ag-blue">MobiSys</span> 2020), pp. 434–447.
+            </p>
+          </div>
+
+          <!-- C1 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-ag-blue">[C1]</span> Zhengxiong Li, Baicheng Chen, Zhuolin Yang, Huining Li,
+              Chenhan Xu, <strong class="text-slate-900">Xingyu Chen</strong>, Kun Wang, and Wenyao Xu.
+              &ldquo;FerroTag: A Paper-based mmWave-Scannable Tagging Infrastructure.&rdquo;
+              In Proceedings of the 17th ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2019), pp. 324–337.
+              <span class="text-red-700 font-bold ml-1"><i class="fa fa-trophy"></i> Best Paper Award</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journal Papers -->
+      <div class="mb-10">
+        <div class="flex items-center mb-4">
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+            <span class="bg-green-500 w-2 h-8 rounded-full mr-3"></span>
+            Journal Papers
+          </h2>
+        </div>
+        <div class="bg-white/60 border border-white/50 rounded-xl px-5 divide-y divide-slate-300/60">
+          <!-- J5 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-green-600">[J5]</span> Chi-Shiang Gau, <strong class="text-slate-900">Xingyu Chen</strong>,
+              Wuqiong Zhao, Xinyu Zhang, Tara Javidi.
+              &ldquo;Active Sampling and Gaussian Reconstruction for Radio Frequency Radiance Field.&rdquo;
+              <span class="font-bold text-ag-blue">IEEE Journal on Selected Areas in Information Theory (JSAIT)</span>, vol. 7, 2026.
+            </p>
+          </div>
+
+          <!-- J4 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-green-600">[J4]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Wuqiong Zhao, Xinyu Zhang, Tzu-Mao Li.
+              &ldquo;Dirichlet Splatting: Differentiable Rendering for Wave-Based Inverse Problems.&rdquo;
+              <span class="font-bold text-ag-blue">ACM Transactions on Graphics (TOG)</span> 45, 6 (Proceedings of
+              <span class="font-bold text-ag-blue">SIGGRAPH Asia</span> 2026).
+              <a href="https://sa2026.conference-schedule.org/session/?sess=sess157"
+                class="text-red-700 font-bold ml-1 hover:underline"><i class="fa fa-trophy"></i> Best Paper Award</a>
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="https://dirichlet.xingyuchen.me/"
+                class="font-semibold text-ag-blue hover:underline">[Project Page]</a>
+              <a href="https://dirichlet.xingyuchen.me/static/pdf/Dirichlet_Splatting.pdf"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+            </div>
+          </div>
+
+          <!-- J3 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-green-600">[J3]</span> <strong class="text-slate-900">Xingyu Chen*</strong>,
+              Zhengxiong Li*, Srirangaraj Setlur, Wenyao Xu.
+              &ldquo;Exploring Racial and Gender Disparities in Voice Biometrics.&rdquo;
+              <span class="font-bold text-ag-blue">Scientific Reports</span> 12(1):3723, 2022.
+            </p>
+          </div>
+
+          <!-- J2 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-green-600">[J2]</span> Huining Li, <strong class="text-slate-900">Xingyu
+                Chen</strong>, Xiaoye Qian, Huan Chen, Zhengxiong Li, Soumyadeep Bhattacharjee, Hanbin Zhang, Ming-Chun
+              Huang, Wenyao Xu.
+              &ldquo;An Explainable COVID-19 Detection System Based on Human Sounds.&rdquo;
+              <span class="font-bold text-ag-blue">Smart Health</span> 26:100332, 2022 <span class="text-slate-600 text-sm">(presented at IEEE/ACM <span class="font-semibold text-ag-blue">CHASE</span> 2022)</span>.
+            </p>
+          </div>
+
+          <!-- J1 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-green-600">[J1]</span> Huining Li, Huan Chen, Chenhan Xu, Anarghya Das,
+              <strong class="text-slate-900">Xingyu Chen</strong>, Zhengxiong Li, Jian Xiao, Ming-Chun Huang, and Wenyao
+              Xu.
+              &ldquo;Privacy Computing using Deep Compression Learning Techniques for Neural Decoding.&rdquo;
+              <span class="font-bold text-ag-blue">Smart Health</span> 23:100229, 2022.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workshop, Poster & Demo Papers -->
+      <div class="mb-10">
+        <div class="flex items-center mb-4">
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+            <span class="bg-yellow-500 w-2 h-8 rounded-full mr-3"></span>
+            Workshop, Poster &amp; Demo Papers
+          </h2>
+        </div>
+        <div class="bg-white/60 border border-white/50 rounded-xl px-5 divide-y divide-slate-300/60">
+          <!-- W1 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-yellow-600">[W1]</span> Zihao Feng, <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xuyang Cao, Xinyu Zhang.
+              &ldquo;Hybrid Data-Driven and Simulation-Driven Prediction of mmWave Network Performance.&rdquo;
+              In <span class="font-bold text-ag-blue">PICASSO</span> 2024 (Workshop at ACM <span class="font-bold text-ag-blue">MobiCom</span> 2024).
+            </p>
+          </div>
+
+          <!-- D4 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-yellow-600">[D4]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xinyu Zhang.
+              &ldquo;Poster: Generalizing mmWave Sensing with Simulation Synthesis and Generative Models.&rdquo;
+              In Proceedings of the 25th International Workshop on Mobile Computing Systems and Applications
+              (<span class="font-bold text-ag-blue">HotMobile</span> 2024).
+            </p>
+          </div>
+
+          <!-- D3 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-yellow-600">[D3]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Xinmin Fang, Wenchuan Wei, Wenyao Xu, Zhengxiong Li.
+              &ldquo;Exploring an Extensible Children Game Framework based on Augmented Reality Building Blocks.&rdquo;
+              In Proceedings of the 19th ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2021), pp. 359–360.
+            </p>
+          </div>
+
+          <!-- D2 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-yellow-600">[D2]</span> Xinmin Fang*, <strong class="text-slate-900">Xingyu
+                Chen*</strong>, Wenyao Xu, Zhengxiong Li.
+              &ldquo;Enhanced Virtual Reality: Exploring an Immersive and Realistic Virtual Reality Training for Nursing.&rdquo;
+              In Proceedings of the 19th ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2021), pp. 361–362.
+            </p>
+          </div>
+
+          <!-- D1 -->
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-yellow-600">[D1]</span> <strong class="text-slate-900">Xingyu Chen</strong>,
+              Chenhan Xu, Baicheng Chen, Zhengxiong Li, Wenyao Xu.
+              &ldquo;In-Ear Thermometer: Wearable Real-time Core Body Temperature Monitoring.&rdquo;
+              In Proceedings of the 18th ACM Conference on Embedded Networked Sensor Systems
+              (<span class="font-bold text-ag-blue">SenSys</span> 2020), pp. 687–688.
+            </p>
+            <div class="flex flex-wrap gap-x-2.5 mt-1 text-xs">
+              <a href="files/InEarThermo.pdf"
+                class="font-semibold text-ag-blue hover:underline">[PDF]</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patents -->
+      <div class="mb-10">
+        <div class="flex items-center mb-4">
+          <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+            <span class="bg-red-500 w-2 h-8 rounded-full mr-3"></span>
+            Patents
+          </h2>
+        </div>
+        <div class="bg-white/60 border border-white/50 rounded-xl px-5 divide-y divide-slate-300/60">
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-red-600">[P3]</span>
+              &ldquo;System and Method for 3D Scene Reconstruction Using Differentiable Radiofrequency Inverse Rendering.&rdquo;
+              U.S. Patent Application No. 19/786,738, 2026.
+            </p>
+          </div>
+
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-red-600">[P2]</span>
+              &ldquo;Optimized Virtual Reality System.&rdquo;
+              U.S. Patent Application No. 19/178,366, 2025.
+            </p>
+          </div>
+
+          <div class="py-3">
+            <p class="text-sm text-slate-800 leading-relaxed">
+              <span class="font-bold text-red-600">[P1]</span>
+              &ldquo;Millimeter Wave Attacks with Meta-Material-Enhanced Attack Tags.&rdquo;
+              International Patent Application <a href="https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2024178210"
+                class="text-ag-blue hover:underline font-bold">WO2024178210</a>, published 2024.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-300 py-8 bg-slate-200/90 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 text-center">
+      <p class="text-slate-600 text-sm">Copyright &copy; Xingyu Chen 2026.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('mobile-menu-button').addEventListener('click', function () {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+  </script>
+</body>
+
+</html>

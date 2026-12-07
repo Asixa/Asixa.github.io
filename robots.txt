@@ -1,0 +1,5 @@
+# old/ holds the pre-redesign pages as a backup; keep them out of search results.
+User-agent: *
+Disallow: /old/
+
+Sitemap: https://xingyuchen.me/sitemap.xml

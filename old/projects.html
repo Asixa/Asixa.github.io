@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description"
+    content="Open-source research software and engineering projects by Xingyu Chen — including WiTwin.AI, differentiable electromagnetic/ray-tracing solvers, compilers, and GPU renderers.">
+  <meta name="author" content="Xingyu Chen">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects &amp; Research Software | Xingyu Chen">
+  <meta property="og:description"
+    content="WiTwin.AI differentiable RF simulation stack and earlier compiler, rendering, and systems projects by Xingyu Chen.">
+  <meta property="og:url" content="https://xingyuchen.me/projects.html">
+  <meta property="og:image" content="https://xingyuchen.me/images/A2024_2.jpg">
+  <link rel="icon" type="image/png" href="images/UCSD.png">
+  <title>Projects | Xingyu Chen</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ag-light': '#f8fafc', // Slate-50
+            'ag-blue': '#1d4ed8', // Blue-700 (Darker Tech Blue)
+            'ag-blue-dark': '#1e3a8a', // Blue-900
+            'ag-text-main': '#0f172a', // Slate-900 (Deep Black)
+            'ag-text-sub': '#334155', // Slate-700 (Dark Grey)
+            'ucsd-navy': '#182B49',
+            'ucsd-gold': '#FFCD00',
+          },
+          fontFamily: {
+            'manrope': ['Manrope', 'sans-serif'],
+          },
+          backdropBlur: {
+            'xs': '2px',
+            'xl': '24px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Global Styles -->
+  <style>
+    body {
+      background-color: #e5e7eb;
+      color: #0f172a;
+      /* Deep Black */
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .glass-panel:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #e5e7eb;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GFT6W2998P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-GFT6W2998P');
+  </script>
+</head>
+
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Navigation -->
+  <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="flex justify-between h-20">
+        <div class="flex items-center">
+          <a href="index.html"
+            class="text-slate-900 text-2xl font-extrabold tracking-tight hover:text-ag-blue transition-colors">Xingyu
+            Chen</a>
+        </div>
+        <div class="hidden md:flex items-center">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a href="index.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Home</a>
+            <a href="#" class="text-ag-blue bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Projects</a>
+            <a href="publications.html"
+              class="text-slate-700 hover:text-ag-blue hover:bg-blue-50 px-3 py-2 rounded-full text-sm font-bold transition-all">Publications</a>
+          </div>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button type="button" class="text-slate-600 hover:text-ag-blue focus:outline-none" id="mobile-menu-button">
+            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="hidden md:hidden glass-panel border-t-0" id="mobile-menu">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Home</a>
+        <a href="#" class="text-ag-blue block px-3 py-2 rounded-full text-base font-bold bg-blue-50">Projects</a>
+        <a href="publications.html"
+          class="text-slate-700 hover:text-ag-blue block px-3 py-2 rounded-full text-base font-bold hover:bg-blue-50">Publications</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-32 pb-10 relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+        <h2 class="text-3xl font-extrabold text-slate-900 flex items-center">
+          <span class="bg-ag-blue w-2 h-10 rounded-full mr-4"></span>
+          Research Software &amp; Open-Source Ecosystem
+        </h2>
+      </div>
+
+      <!-- WiTwin.AI Flagship Banner -->
+      <div class="relative rounded-2xl overflow-hidden mb-6 shadow-md"
+        style="background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);">
+        <div class="relative z-10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <a href="https://witwin.ai" target="_blank" rel="noopener"
+              class="text-2xl sm:text-3xl font-black text-white tracking-tight hover:opacity-80 transition-opacity">
+              WiTwin<span class="text-cyan-400">.AI</span>
+            </a>
+            <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-3xl">
+              Open-source differentiable RF simulation platform built on RFDT (MobiCom 2026) to support wireless digital
+              twins, wave-based inverse rendering, and gradient-based optimization from RF measurements.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <a href="https://witwin.ai" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 bg-cyan-400/20 hover:bg-cyan-400/30 border border-cyan-400/40 text-white text-sm px-4 py-2 rounded-full font-semibold transition-all">
+              <span>Platform</span>
+              <i class="fa fa-external-link text-xs"></i>
+            </a>
+            <a href="https://github.com/witwin-ai" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm px-4 py-2 rounded-full font-semibold transition-all">
+              <span>GitHub Org</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Differentiable Simulation Stack (2026) -->
+      <div class="grid md:grid-cols-2 gap-5 mb-8">
+        <!-- WiTwin-Maxwell -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ag-blue transition-colors">WiTwin-Maxwell</h4>
+            <span class="bg-blue-50 text-ag-blue text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">witwin-ai</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">Differentiable full-wave electromagnetic (Maxwell) solver
+            built with Slang on GPU, native to PyTorch.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Python</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Slang</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">PyTorch</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">CUDA</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <a href="https://github.com/witwin-ai/witwin-maxwell"
+              class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+            <span class="text-xs text-slate-500 font-bold">2026</span>
+          </div>
+        </div>
+
+        <!-- WiTwin-Radar -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="text-lg font-bold text-slate-900 group-hover:text-ag-blue transition-colors">WiTwin-Radar</h4>
+            <span class="bg-blue-50 text-ag-blue text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">witwin-ai</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">Differentiable radar simulator for wireless sensing research
+            on FMCW / mmWave pipelines.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Python</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">PyTorch</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">CUDA</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <a href="https://github.com/witwin-ai/witwin-radar"
+              class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+            <span class="text-xs text-slate-500 font-bold">2026</span>
+          </div>
+        </div>
+
+        <!-- RayD -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <h4 class="text-lg font-bold mb-2 text-slate-900 group-hover:text-ag-blue transition-colors">RayD</h4>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">Minimalist differentiable ray tracing infrastructure
+            for Dr.Jit, PyTorch, and the Slang shader language.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">C++</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">CUDA</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Slang</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Dr.Jit</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">PyTorch</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <a href="https://github.com/Asixa/RayD"
+              class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+            <span class="text-xs text-slate-500 font-bold">2026</span>
+          </div>
+        </div>
+
+        <!-- DiffASM -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <h4 class="text-lg font-bold mb-2 text-slate-900 group-hover:text-ag-blue transition-colors">DiffASM</h4>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">Differentiable Angular Spectrum Method for 6G wireless
+            simulation — GPU-accelerated, gradient-friendly diffraction.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Python</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">PyTorch</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">CUDA</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <a href="https://github.com/Asixa/DiffASM"
+              class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+            <span class="text-xs text-slate-500 font-bold">2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earlier Engineering Projects Divider -->
+      <div class="relative my-12 select-none">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t-2 border-dashed border-slate-400/70"></div>
+        </div>
+        <div class="relative flex justify-center">
+          <span
+            class="bg-gradient-to-r from-ag-blue to-ag-blue-dark text-white px-6 py-2 rounded-full text-sm font-bold tracking-wide shadow-md ring-4 ring-blue-200/60 flex items-center gap-2">
+            <i class="fa fa-code"></i>
+            Earlier Graphics, Compiler &amp; Systems Engineering (2013–2025)
+          </span>
+        </div>
+      </div>
+
+      <!-- RF Creator -->
+      <div class="glass-panel rounded-2xl overflow-hidden mb-8 hover:bg-white transition-all duration-300 group">
+        <!-- Reverted: Image full width, object contain, no extra padding container around image -->
+        <img src="images/Creator2.png" class="w-full object-contain mb-4" alt="RF Creator">
+        <div class="p-8 text-center">
+          <h4 class="text-2xl font-bold mb-3 text-slate-900"><span class="text-slate-500">[Archived]</span> RF Creator
+          </h4>
+          <p class="mb-2 text-slate-700 font-medium text-lg">Next-Generation Interactive Radio Simulator Prototype.</p>
+          <p class="mb-6 text-slate-500 text-sm italic">Evolved into the open-source <a href="https://github.com/witwin-ai"
+              class="text-ag-blue hover:underline font-semibold not-italic">WiTwin Studio Platform</a>.</p>
+          <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">C++</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">CUDA</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">PyTorch</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">Slang</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">ImGUI</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">OpenGL</span>
+            <span
+              class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-200">Vulkan</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-slate-200 pt-4">
+            <a href="https://witwin.ai"
+              class="text-sm font-bold text-ag-blue bg-blue-50 border border-blue-100 px-4 py-2 rounded-lg hover:bg-ag-blue hover:text-white transition-all">Succeeded
+              by WiTwin.AI &rarr;</a>
+            <span class="text-slate-500 font-bold">2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VTensor + Dragonfly (compact row) -->
+      <div class="grid md:grid-cols-2 gap-5 mb-8">
+        <!-- VTensor -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <div class="w-full aspect-[16/9] overflow-hidden rounded-lg mb-3 bg-white/40 flex items-center justify-center">
+            <img src="images/Projects/VTsm.png" class="w-full h-full object-contain" alt="VTensor">
+          </div>
+          <h4 class="text-lg font-bold mb-2 text-slate-900 group-hover:text-ag-blue transition-colors">VTensor</h4>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">An online visual editor for machine learning and neural
+            networks.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">HTML/CSS</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Python</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Flask</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">SQL</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">JS/TS</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">C++</span>
+          </div>
+          <div class="flex justify-end items-center pt-2 border-t border-slate-100">
+            <span class="text-xs text-slate-500 font-bold">2020</span>
+          </div>
+        </div>
+
+        <!-- Dragonfly -->
+        <div class="glass-panel rounded-2xl p-5 hover:bg-white transition-all duration-300 group flex flex-col">
+          <div class="w-full aspect-[16/9] overflow-hidden rounded-lg mb-3 bg-white/40 flex items-center justify-center">
+            <img src="https://raw.githubusercontent.com/Asixa/Dragonfly-docs/master/misc/images/banner.jpg"
+              onerror="this.parentElement.style.display='none'"
+              class="w-full h-full object-contain" alt="Dragonfly">
+          </div>
+          <h4 class="text-lg font-bold mb-2 text-slate-900 group-hover:text-ag-blue transition-colors">Dragonfly: A
+            Differentiable, GPU-Friendly Programming Language</h4>
+          <p class="text-sm text-slate-600 mb-3 flex-grow">An experimental compiled language exploring
+            differentiable, GPU-friendly programming atop LLVM and CUDA.</p>
+          <div class="flex flex-wrap gap-1 mb-3">
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">C/C++</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">CUDA</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">LLVM</span>
+            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">Assembly</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+            <a href="https://github.com/Asixa/Dragonfly"
+              class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+            <span class="text-xs text-slate-500 font-bold">2020</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALight Renderer Combo -->
+      <div class="glass-panel rounded-2xl overflow-hidden mb-8 p-6">
+        <h3 class="text-2xl font-bold mb-3 text-slate-900">ALight Renderer Combo</h3>
+        <p class="mb-8 text-slate-700 font-medium">ALight Renderer Combo is a combination of various rendering
+          technologies for research and study use.</p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Rasterizer -->
+          <div
+            class="bg-white/50 rounded-xl border border-slate-200 overflow-hidden hover:border-ag-blue/30 transition-all">
+            <!-- Reverted: Removed bg-black -->
+            <div class="w-full aspect-square overflow-hidden">
+              <img src="images/Projects/Raster-min.gif" class="w-full h-full object-contain" alt="ALight Rasterizer">
+            </div>
+            <div class="p-4">
+              <h4 class="text-lg font-bold mb-2 text-slate-900"><span
+                  class="text-slate-500 text-sm">[Archived]</span><br>ALight-Rasterizer</h4>
+              <p class="mb-4 text-sm text-slate-600">Realtime CPU rasterizer with programmable rendering pipeline.</p>
+              <div class="flex justify-center mb-4">
+                <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-semibold">C# .NET Core</span>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                <a href="https://github.com/Asixa/ALight/tree/master/ALightRaster.DotNetCore"
+                  class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+                <span class="text-xs text-slate-500 font-bold">2018</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ray Tracer -->
+          <div
+            class="bg-white/50 rounded-xl border border-slate-200 overflow-hidden hover:border-ag-blue/30 transition-all">
+            <!-- Reverted: Removed bg-black -->
+            <div class="w-full aspect-square overflow-hidden">
+              <img src="images/Projects/RT-min.gif" class="w-full h-full object-contain" alt="ALight Ray">
+            </div>
+            <div class="p-4">
+              <h4 class="text-lg font-bold mb-2 text-slate-900"><span
+                  class="text-slate-500 text-sm">[Archived]</span><br>ALight-Ray</h4>
+              <p class="mb-4 text-sm text-slate-600">Physical based offline path tracing CPU renderer.</p>
+              <div class="flex justify-center mb-4">
+                <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-semibold">C#</span>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                <a href="https://github.com/Asixa/ALight" class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+                <span class="text-xs text-slate-500 font-bold">2018</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GPU Tracer -->
+          <div
+            class="bg-white/50 rounded-xl border border-slate-200 overflow-hidden hover:border-ag-blue/30 transition-all">
+            <!-- Reverted: Removed bg-black -->
+            <div class="w-full aspect-square overflow-hidden">
+              <img src="images/Projects/GPU-min.gif" class="w-full h-full object-contain" alt="ALightGPU">
+            </div>
+            <div class="p-4">
+              <h4 class="text-lg font-bold mb-2 text-slate-900"><span
+                  class="text-slate-500 text-sm">[Archived]</span><br>ALightGPU</h4>
+              <p class="mb-4 text-sm text-slate-600">Simple GPU path tracing renderer developed using CUDA.</p>
+              <div class="flex justify-center mb-4 gap-1 flex-wrap">
+                <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-semibold">C++</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-semibold">CUDA</span>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                <a href="https://github.com/Asixa/ALightGPU"
+                  class="text-xs font-bold text-ag-blue hover:underline">GitHub</a>
+                <span class="text-xs text-slate-500 font-bold">2019</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unity Steam -->
+      <div class="glass-panel rounded-2xl overflow-hidden mb-8 hover:bg-white transition-all duration-300 group">
+        <div class="md:flex">
+          <!-- Reverted: md:w-1/4 -->
+          <div class="md:w-1/4">
+            <img src="images/Projects/Unity-Steam.png" class="h-full w-full object-cover" alt="Unity-Steam">
+          </div>
+          <!-- Reverted: md:w-3/4 -->
+          <div class="p-6 md:w-3/4">
+            <h3 class="text-2xl font-bold mb-3 text-slate-900 group-hover:text-ag-blue transition-colors">Unity-Steam
+              Networking System</h3>
+            <p class="mb-4 text-slate-700 font-medium">One of the earliest open-source Steam multiplayer networking
+              frameworks for Unity Engine, bridging the Unity component system with low-level Steamworks P2P
+              network services and adopted by commercial multiplayer titles on Steam.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-sm font-semibold border border-slate-200">C#</span>
+              <span
+                class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-sm font-semibold border border-slate-200">Unity</span>
+              <span
+                class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-sm font-semibold border border-slate-200">Steamworks
+                API</span>
+            </div>
+            <div class="flex justify-between items-center border-t border-slate-200 pt-4">
+              <a href="https://github.com/Asixa/Steam-Multiplayer-for-Unity"
+                class="text-sm font-bold text-ag-blue bg-blue-50 border border-blue-100 px-4 py-2 rounded-lg hover:bg-ag-blue hover:text-white transition-all">GitHub</a>
+              <span class="text-slate-500 font-bold">2017</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandbox Game -->
+      <div class="glass-panel rounded-2xl overflow-hidden mb-8 hover:bg-white transition-all duration-300 group">
+        <div class="md:flex">
+          <!-- Preserved: md:w-1/3 -->
+          <div class="md:w-1/3">
+            <img src="images/Projects/SD.jpg" class="h-full w-full object-cover" alt="Sandbox Game">
+          </div>
+          <!-- Preserved: md:w-2/3 -->
+          <div class="p-6 md:w-2/3">
+            <h3 class="text-2xl font-bold mb-3 text-slate-900 group-hover:text-ag-blue transition-colors">3D Sandbox
+              Game</h3>
+            <p class="mb-4 text-slate-700 font-medium">A 3D sandbox video game developed entirely by me when I was 14
+              years old (2014). It was the first time I completed a large-scale project, handling PR and business alone.
+              Developing this game led me to study Computer Graphics.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-sm font-semibold border border-slate-200">C#</span>
+              <span
+                class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-sm font-semibold border border-slate-200">Unity</span>
+            </div>
+            <div class="flex justify-end items-center border-t border-slate-200 pt-4">
+              <span class="text-slate-500 font-bold">2013 ~ 2015</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-300 py-8 bg-slate-200/90 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 text-center">
+      <p class="text-slate-600 text-sm">Copyright &copy; Xingyu Chen 2026.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('mobile-menu-button').addEventListener('click', function () {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+  </script>
+</body>
+
+</html>
